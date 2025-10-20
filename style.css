@@ -1,0 +1,152 @@
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: radial-gradient(ellipse at top, #1b2735 0%, #090a0f 100%);
+  color: #eee;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding: 40px 20px;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Moving star texture */
+body::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 200%; height: 200%;
+  background: transparent url('https://www.transparenttextures.com/patterns/stardust.png') repeat;
+  animation: stars 100s linear infinite;
+  opacity: 0.6;
+  z-index: 0;
+}
+
+@keyframes stars {
+  from { transform: translate(0,0); }
+  to { transform: translate(-100px, -200px); }
+}
+
+.container {
+  background: rgba(15, 15, 25, 0.9);
+  padding: 30px 40px;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+  max-width: 480px;
+  width: 100%;
+  animation: fadeIn 1s ease;
+  z-index: 1;
+  position: relative;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 10px;
+  font-size: 26px;
+  color: #f0e6ff;
+  text-shadow: 0 0 10px #a78bfa, 0 0 20px #6d28d9;
+}
+
+p {
+  text-align: center;
+  color: #bbb;
+}
+
+form label {
+  display: block;
+  margin-top: 15px;
+  font-weight: bold;
+  color: #c4b5fd;
+}
+
+form input, form select {
+  width: 100%;
+  padding: 12px;
+  margin-top: 6px;
+  border-radius: 10px;
+  border: 1px solid #666;
+  font-size: 14px;
+  background: rgba(255,255,255,0.1);
+  color: #eee;
+  transition: border 0.3s ease, background 0.3s ease;
+}
+
+form input:focus, form select:focus {
+  border-color: #a78bfa;
+  outline: none;
+  background: rgba(255,255,255,0.2);
+}
+
+button {
+  margin-top: 25px;
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #6d28d9, #9333ea);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+button:hover {
+  background: linear-gradient(135deg, #9333ea, #a855f7);
+  transform: scale(1.03);
+}
+
+.hidden {
+  display: none;
+}
+
+#thankyou {
+  text-align: center;
+  color: #f0e6ff;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+/* Smoothly fade/blur inputs out before hiding */
+.vanish {
+  animation: vanishOut 0.7s ease forwards;
+}
+
+@keyframes vanishOut {
+  0%   { opacity: 1; filter: blur(0px); }
+  60%  { opacity: 0.2; filter: blur(3px); transform: scale(0.995); }
+  100% { opacity: 0; filter: blur(6px); transform: scale(0.99); }
+}
+
+/* Fade label out quickly */
+.label-vanish {
+  animation: labelFade 0.35s ease forwards;
+}
+
+@keyframes labelFade {
+  to { opacity: 0; transform: translateY(-4px); }
+}
+
+/* The mystical phrase that replaces each field */
+.magic-replace {
+  margin-top: 8px;
+  margin-bottom: 14px;
+  font-style: italic;
+  font-size: 14px;
+  letter-spacing: 0.3px;
+  background: linear-gradient(90deg, #c4b5fd, #a78bfa, #f0e6ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 10px rgba(167,139,250,0.25);
+  animation: sparkleIn 0.6s ease both;
+}
+
+@keyframes sparkleIn {
+  from { opacity: 0; filter: blur(2px); transform: translateY(6px); }
+  to   { opacity: 1; filter: blur(0);   transform: translateY(0); }
+}

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weekly Horoscope Sign-Up</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>✨ Your Weekly Horoscope ✨</h1>
+    <p>Sign up free for 3 months and get a personalized weekly horoscope report.</p>
+
+    <form id="signup-form" action=https://formspree.io/f/xanpzwdq method="POST">
+      <label for="name">Full Name</label>
+      <input type="text" name="name" id="name" required>
+
+      <label for="email">Email Address</label>
+      <input type="email" name="email" id="email" required>
+
+      <label for="dob">Date of Birth</label>
+      <input type="date" name="dob" id="dob" required>
+
+      <label for="tob">Time of Birth</label>
+      <input type="time" name="tob" id="tob" required>
+
+      <label for="pob">Place of Birth (City, Country)</label>
+      <input type="text" name="pob" id="pob" required>
+
+      <label for="sex">Sex at Birth</label>
+      <select name="sex" id="sex" required>
+        <option value="">Select...</option>
+        <option value="male">Male</option>
+        <option value="female">Female</option>
+        <option value="other">Other / Prefer not to say</option>
+      </select>
+
+      <button type="submit">Sign Up</button>
+    </form>
+
+    <div id="thankyou" class="hidden">
+      <<h2>🌟 Welcome to the Horoscope Circle! 🌟</h2>
+        <p>Thank you for joining. Your details are safe with us, and your first personalized weekly horoscope will arrive in your inbox soon.</p>
+        <p><strong>Tip:</strong> Check your spam folder and mark us as safe so you never miss your updates.</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
